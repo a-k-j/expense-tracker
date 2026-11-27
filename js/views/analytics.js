@@ -1,4 +1,4 @@
-// js/views/analytics.js — Lifestyle analytics + Money Flow (salary allocation)
+// js/views/analytics.js - Lifestyle analytics + Money Flow (salary allocation)
 
 import {
   getCategories, getExpensesByDateRangeForAnalytics, getDailyTotalsForAnalytics,
@@ -117,7 +117,7 @@ async function renderLifestyleBody(body) {
   const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
   const lifestyleByCat = aggregateByCategory(selectedMonthExp, catMap);
 
-  // Daily totals for trend line (last 30 days) — analytics-filtered
+  // Daily totals for trend line (last 30 days) - analytics-filtered
   const trendEnd   = new Date();
   const trendStart = new Date();
   trendStart.setDate(trendStart.getDate() - 29);
@@ -130,7 +130,7 @@ async function renderLifestyleBody(body) {
   const deltaPct = prevWeekTotal > 0 ? Math.abs((delta / prevWeekTotal) * 100).toFixed(0) : null;
   const deltaUp  = delta > 0;
   const deltaBadgeClass = delta === 0 ? 'neutral' : deltaUp ? 'up' : 'down';
-  const deltaText = delta === 0 ? '—'
+  const deltaText = delta === 0 ? '-'
     : `${deltaUp ? '▲' : '▼'} ${deltaPct !== null ? deltaPct + '%' : formatAmountShort(Math.abs(delta))}`;
 
   const weekMax = Math.max(thisWeekTotal, prevWeekTotal) || 1;
@@ -170,7 +170,7 @@ async function renderLifestyleBody(body) {
       </div>
 
       <div class="divider"></div>
-      <div class="analytics-card-title" style="margin-top:4px">Daily Breakdown — This Week</div>
+      <div class="analytics-card-title" style="margin-top:4px">Daily Breakdown - This Week</div>
       <div id="this-week-days"></div>
     </div>
 
@@ -202,7 +202,7 @@ async function renderLifestyleBody(body) {
 
     <!-- Monthly Category Breakdown -->
     <div class="analytics-card">
-      <div class="analytics-card-title">🗂️ ${monthLong(lifestyleMonth)} — By Category</div>
+      <div class="analytics-card-title">🗂️ ${monthLong(lifestyleMonth)} - By Category</div>
       <div class="chart-container" id="cat-chart"></div>
     </div>
 
@@ -374,7 +374,7 @@ async function renderMoneyFlowBody(body) {
       <div class="mf-income-head">
         <div>
           <div class="mf-income-label">Total Inflow</div>
-          <div class="mf-income-value">${incomeTotal > 0 ? formatAmount(incomeTotal) : '—'}</div>
+          <div class="mf-income-value">${incomeTotal > 0 ? formatAmount(incomeTotal) : '-'}</div>
           <div class="mf-income-breakdown">
             Salary ${formatAmount(salary)}${otherIncome > 0 ? ` · Other ${formatAmount(otherIncome)}` : ''}
           </div>
@@ -444,7 +444,7 @@ async function renderMoneyFlowBody(body) {
     <p class="analytics-note">Money Flow includes rent, one-off purchases and investments. It is separate from the Lifestyle view.</p>
   `;
 
-  // Donut 1 — allocation of income
+  // Donut 1 - allocation of income
   renderDonutChart(document.getElementById('mf-allocation-donut'), allocation, {
     centerValue: overspent || available <= 0
       ? formatAmountShort(outflowTotal)
@@ -593,7 +593,7 @@ function kpiCard(label, value, pct, color) {
     <div class="mf-kpi" style="--kpi-color:${color}">
       <div class="mf-kpi-label">${label}</div>
       <div class="mf-kpi-value">${formatAmountShort(value)}</div>
-      <div class="mf-kpi-pct">${pct === null ? '—' : pct.toFixed(0) + '% of available'}</div>
+      <div class="mf-kpi-pct">${pct === null ? '-' : pct.toFixed(0) + '% of available'}</div>
     </div>`;
 }
 
@@ -639,7 +639,7 @@ async function renderWeekDays(container, weekRange) {
                style="width:${pct}%;background:${isToday ? 'var(--accent-light)' : 'var(--border-strong)'}"></div>
         </div>
         <div class="week-compare-value" style="${isToday ? 'color:var(--text-primary)' : 'color:var(--text-secondary)'}">
-          ${total > 0 ? formatAmountShort(total) : '—'}
+          ${total > 0 ? formatAmountShort(total) : '-'}
         </div>
       </div>`;
   }).join('');
@@ -652,7 +652,7 @@ function trendStat(label, value, dateStr) {
   return `
     <div style="flex:1;text-align:center;">
       <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:4px">${label}</div>
-      <div style="font-size:16px;font-weight:800;letter-spacing:-0.3px">${value > 0 ? formatAmountShort(value) : '—'}</div>
+      <div style="font-size:16px;font-weight:800;letter-spacing:-0.3px">${value > 0 ? formatAmountShort(value) : '-'}</div>
       ${displayDate ? `<div style="font-size:10px;color:var(--text-muted)">${displayDate}</div>` : ''}
     </div>`;
 }

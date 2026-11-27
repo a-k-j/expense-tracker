@@ -1,4 +1,4 @@
-# SpendSense — Personal Expense Tracker 💳
+# SpendSense - Personal Expense Tracker 💳
 
 > **Fast, private, and offline-capable personal expense tracking web app.**
 

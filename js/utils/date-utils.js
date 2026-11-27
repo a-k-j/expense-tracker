@@ -1,4 +1,4 @@
-// js/utils/date-utils.js — Date formatting and range helpers
+// js/utils/date-utils.js - Date formatting and range helpers
 
 export function toDateStr(d) {
   const dd = d instanceof Date ? d : new Date(d);
@@ -136,7 +136,7 @@ export function getSmartDefaultDate() {
         return savedDate;
       }
     }
-  } catch (_) { /* localStorage unavailable — fall through */ }
+  } catch (_) { /* localStorage unavailable - fall through */ }
   return getTodayStr();
 }
 

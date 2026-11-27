@@ -1,4 +1,4 @@
-// js/utils/json-backup.js — JSON export/import for full data backup
+// js/utils/json-backup.js - JSON export/import for full data backup
 
 import { db, seedIfEmpty } from '../db.js';
 import { downloadText } from './csv-export.js';

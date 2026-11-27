@@ -1,4 +1,4 @@
-// js/utils/sheet-swipe.js — Swipe a bottom sheet down to close it
+// js/utils/sheet-swipe.js - Swipe a bottom sheet down to close it
 
 /**
  * Allow a bottom sheet to be dragged down and dismissed.

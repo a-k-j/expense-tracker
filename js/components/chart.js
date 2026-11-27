@@ -1,4 +1,4 @@
-// js/components/chart.js — CSS bar chart + SVG trend line
+// js/components/chart.js - CSS bar chart + SVG trend line
 
 import { formatAmount, formatAmountShort } from '../utils/date-utils.js';
 
@@ -53,9 +53,9 @@ export function renderBarChart(container, categories, sumMap) {
 /**
  * Render a smooth SVG trend line for daily spending
  * @param {HTMLElement} container
- * @param {Array<string>} labels  — array of date strings (YYYY-MM-DD)
- * @param {Array<number>} values  — parallel array of amounts
- * @param {string} color          — stroke color
+ * @param {Array<string>} labels  - array of date strings (YYYY-MM-DD)
+ * @param {Array<number>} values  - parallel array of amounts
+ * @param {string} color          - stroke color
  */
 export function renderTrendLine(container, labels, values, color = 'var(--accent-light)') {
   container.innerHTML = '';
@@ -165,10 +165,10 @@ function getAxisLabelIndices(n) {
  * @param {HTMLElement} container
  * @param {Array<{label:string,value:number,color:string}>} segments
  * @param {object} opts
- *   centerValue  — big text in the middle
- *   centerLabel  — small text under it
- *   percentBase  — denominator for legend percentages (defaults to the segment total)
- *   emptyText    — message when there is no data
+ *   centerValue  - big text in the middle
+ *   centerLabel  - small text under it
+ *   percentBase  - denominator for legend percentages (defaults to the segment total)
+ *   emptyText    - message when there is no data
  */
 export function renderDonutChart(container, segments, opts = {}) {
   container.innerHTML = '';

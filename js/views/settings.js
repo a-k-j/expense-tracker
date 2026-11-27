@@ -1,4 +1,4 @@
-// js/views/settings.js — Categories manager, export, backup, budget
+// js/views/settings.js - Categories manager, export, backup, budget
 
 import { APP_VERSION } from '../config.js';
 
@@ -506,7 +506,7 @@ function formatBackupDate(iso) {
 }
 
 function formatBackupSize(bytes) {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '—';
+  if (!Number.isFinite(bytes) || bytes <= 0) return '-';
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

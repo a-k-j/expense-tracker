@@ -1,4 +1,4 @@
-// js/db.js — Dexie.js database setup, schema, CRUD helpers
+// js/db.js - Dexie.js database setup, schema, CRUD helpers
 
 const db = new Dexie('SpendSenseDB');
 

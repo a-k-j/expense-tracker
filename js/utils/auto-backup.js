@@ -1,4 +1,4 @@
-// js/utils/auto-backup.js — On-device automatic snapshots with rotation
+// js/utils/auto-backup.js - On-device automatic snapshots with rotation
 
 import { db, getSetting, setSetting } from '../db.js';
 import { restoreFromPayload } from './json-backup.js';

@@ -1,4 +1,4 @@
-// js/components/expense-form.js — Add/Edit expense bottom sheet
+// js/components/expense-form.js - Add/Edit expense bottom sheet
 
 import { getCategories, addExpense, updateExpense, deleteExpense, categoryBucket } from '../db.js';
 import { formatAmount, getSmartDefaultDate, saveLastUsedDate } from '../utils/date-utils.js';

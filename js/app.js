@@ -1,4 +1,4 @@
-// js/app.js — Main app entry: router, view lifecycle, global nav
+// js/app.js - Main app entry: router, view lifecycle, global nav
 
 import { seedIfEmpty } from './db.js';
 import { initExpenseForm, openAddExpense } from './components/expense-form.js';

@@ -1,4 +1,4 @@
-// js/views/dashboard.js — Main dashboard view
+// js/views/dashboard.js - Main dashboard view
 
 import { APP_VERSION } from '../config.js';
 
@@ -46,6 +46,8 @@ export async function renderDashboard(container) {
   }
 
   const budgetPct   = budget > 0 ? Math.min((includedMonthTotal / budget) * 100, 100) : 0;
+  const overBudget  = Math.max(0, includedMonthTotal - budget);
+  const isOverBudget = overBudget > 0;
   const warnClass   = budgetPct >= 100 ? 'warn-100' : budgetPct >= 90 ? 'warn-90' : budgetPct >= 75 ? 'warn-75' : budgetPct >= 50 ? 'warn-50' : '';
   const now         = new Date();
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
@@ -82,8 +84,8 @@ export async function renderDashboard(container) {
         </div>
         ${budget > 0 ? `
         <div class="balance-meta-item">
-          <span class="label">Budget left</span>
-          <span class="value" style="color:${budgetPct>=90?'#fca5a5':budgetPct>=75?'#fcd34d':'white'}">${formatAmountShort(Math.max(0, budget - includedMonthTotal))}</span>
+          <span class="label">${isOverBudget ? 'Over budget' : 'Budget left'}</span>
+          <span class="value" style="color:${isOverBudget?'#f87171':budgetPct>=90?'#fca5a5':budgetPct>=75?'#fcd34d':'white'}">${isOverBudget ? formatAmount(overBudget) : formatAmountShort(budget - includedMonthTotal)}</span>
         </div>` : ''}
       </div>
       ${budget > 0 ? `
@@ -302,8 +304,8 @@ async function checkBudgetAlerts(spent, budget, alertsSeen) {
       const type    = threshold >= 100 ? 'error' : threshold >= 90 ? 'warning' : 'info';
       const emoji   = threshold >= 100 ? '🚨' : threshold >= 90 ? '⚠️' : threshold >= 75 ? '🔶' : '📢';
       const msg     = threshold >= 100
-        ? `${emoji} Budget exceeded! You've spent ${formatAmount(spent)}`
-        : `${emoji} ${threshold}% of budget used — ${formatAmountShort(spent)} of ${formatAmountShort(budget)}`;
+        ? `${emoji} Budget exceeded by ${formatAmount(spent - budget)}. You've spent ${formatAmount(spent)}`
+        : `${emoji} ${threshold}% of budget used: ${formatAmountShort(spent)} of ${formatAmountShort(budget)}`;
       showToast(msg, type, 6000);
     }
   }

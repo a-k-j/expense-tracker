@@ -1,5 +1,5 @@
 /* ============================================
-   SpendSense — Main Stylesheet
+   SpendSense - Main Stylesheet
    Dark theme, glassmorphism, mobile-first
    ============================================ */
 
@@ -1395,7 +1395,7 @@ select option {
   white-space: nowrap;
 }
 
-/* === Balance Card — Actual Spend === */
+/* === Balance Card - Actual Spend === */
 .balance-actual-spend {
   font-size: 13.5px;
   font-weight: 500;

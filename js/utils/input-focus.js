@@ -1,4 +1,4 @@
-// js/utils/input-focus.js — Focus an amount input with the caret at the end
+// js/utils/input-focus.js - Focus an amount input with the caret at the end
 
 /**
  * Focus an input and place the caret after its current value.

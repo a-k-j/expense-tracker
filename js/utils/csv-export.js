@@ -1,4 +1,4 @@
-// js/utils/csv-export.js — CSV generation and download
+// js/utils/csv-export.js - CSV generation and download
 
 import { formatAmount } from './date-utils.js';
 

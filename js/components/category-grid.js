@@ -1,11 +1,11 @@
-// js/components/category-grid.js — Responsive category selector grid
+// js/components/category-grid.js - Responsive category selector grid
 
 /**
  * Render a category selector grid into a container element
  * @param {HTMLElement} container
  * @param {Array} categories
  * @param {number|null} selectedId
- * @param {Function} onChange  — called with (categoryId) on selection
+ * @param {Function} onChange  - called with (categoryId) on selection
  */
 export function renderCategoryGrid(container, categories, selectedId, onChange) {
   container.innerHTML = '';

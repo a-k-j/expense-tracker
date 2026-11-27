@@ -1,4 +1,4 @@
-// js/components/date-picker.js — Custom dark-themed calendar date picker
+// js/components/date-picker.js - Custom dark-themed calendar date picker
 
 import { toDateStr } from '../utils/date-utils.js';
 

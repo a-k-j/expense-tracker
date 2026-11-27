@@ -1,4 +1,4 @@
-// js/components/slice-detail.js — Bottom sheet listing the entries behind a chart slice
+// js/components/slice-detail.js - Bottom sheet listing the entries behind a chart slice
 
 import { formatAmount, formatDate } from '../utils/date-utils.js';
 import { addSwipeDownClose } from '../utils/sheet-swipe.js';

@@ -1,4 +1,4 @@
-// js/components/expense-list.js — Expense list with grouping and swipe-to-delete
+// js/components/expense-list.js - Expense list with grouping and swipe-to-delete
 
 import { deleteExpense } from '../db.js';
 import { formatAmount, friendlyDay, formatTime } from '../utils/date-utils.js';
@@ -85,7 +85,7 @@ function buildExpenseItem(expense, cat, categoryMap, onChanged) {
   item.setAttribute('aria-label', `${cat.name}: ${formatAmount(expense.amount)}`);
 
   const displayName = expense.customName
-    ? (cat.name.toLowerCase().startsWith('other') ? `Other - ${escapeHtml(expense.customName)}` : `${escapeHtml(cat.name)} — ${escapeHtml(expense.customName)}`)
+    ? (cat.name.toLowerCase().startsWith('other') ? `Other - ${escapeHtml(expense.customName)}` : `${escapeHtml(cat.name)} - ${escapeHtml(expense.customName)}`)
     : escapeHtml(cat.name);
 
   const excludedBadge = expense.excludeFromAnalytics

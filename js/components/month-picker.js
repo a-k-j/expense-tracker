@@ -1,4 +1,4 @@
-// js/components/month-picker.js — Custom dark-themed month picker
+// js/components/month-picker.js - Custom dark-themed month picker
 
 // Native <select> menus use the OS picker on Android, which looks out of place
 // in the app. This component renders an in-app dropdown instead.

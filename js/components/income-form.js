@@ -1,4 +1,4 @@
-// js/components/income-form.js — Add extra income + edit monthly salary
+// js/components/income-form.js - Add extra income + edit monthly salary
 
 import { addIncome, updateIncome, setSalaryForMonth } from '../db.js';
 import { formatAmount, getSmartDefaultDate, saveLastUsedDate } from '../utils/date-utils.js';

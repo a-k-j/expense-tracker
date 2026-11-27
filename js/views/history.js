@@ -1,4 +1,4 @@
-// js/views/history.js — Full expense history with filters
+// js/views/history.js - Full expense history with filters
 
 import { getCategories, getExpensesByDateRange, sumTotal } from '../db.js';
 import { formatAmount, toDateStr, getMonthStart, getMonthEnd, monthLabel } from '../utils/date-utils.js';
@@ -51,11 +51,11 @@ export async function renderHistory(container) {
     <div class="card mb-md" id="hist-summary" style="display:flex;align-items:center;justify-content:space-between;">
       <div>
         <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Total</div>
-        <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px" id="hist-total">—</div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px" id="hist-total">-</div>
       </div>
       <div style="text-align:right">
         <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Entries</div>
-        <div style="font-size:22px;font-weight:800" id="hist-count">—</div>
+        <div style="font-size:22px;font-weight:800" id="hist-count">-</div>
       </div>
     </div>
 

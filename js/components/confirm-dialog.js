@@ -1,4 +1,4 @@
-// js/components/confirm-dialog.js — Custom confirmation dialog
+// js/components/confirm-dialog.js - Custom confirmation dialog
 
 /**
  * Show a styled confirmation dialog (replaces native confirm())

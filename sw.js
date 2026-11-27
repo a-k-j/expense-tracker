@@ -1,6 +1,6 @@
-// sw.js — Service Worker: cache-first strategy for offline support
+// sw.js - Service Worker: cache-first strategy for offline support
 
-const CACHE_NAME = 'spendsense-v25';
+const CACHE_NAME = 'spendsense-v26';
 const STATIC_URLS = [
   './',
   './index.html',

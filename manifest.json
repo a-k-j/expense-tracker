@@ -1,7 +1,7 @@
 {
   "name": "SpendSense",
   "short_name": "SpendSense",
-  "description": "Personal expense tracker — fast, private, offline-capable.",
+  "description": "Personal expense tracker - fast, private, offline-capable.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f0f1a",

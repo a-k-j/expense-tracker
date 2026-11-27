@@ -1,4 +1,4 @@
-// js/components/toast.js — Toast notification system
+// js/components/toast.js - Toast notification system
 
 let toastContainer;
 
