@@ -15,6 +15,8 @@ import { showToast }         from '../components/toast.js';
 import { createDatePicker }  from '../components/date-picker.js';
 import { focusAmountAtEnd }  from '../utils/input-focus.js';
 
+let lastBudgetSnapshot = null;
+
 export async function renderDashboard(container) {
   container.innerHTML = `<div class="page" id="dashboard-page"><div class="spinner"></div></div>`;
   const page = container.querySelector('#dashboard-page');
@@ -39,13 +41,19 @@ export async function renderDashboard(container) {
   const includedTodayTotal = await sumTotal(todayExpenses.filter(isLifestyle));
   const monthCatSum = await sumByCategory(includedMonthExpenses);
   const hasExcluded = includedMonthTotal !== monthTotal;
+  const alertMonth = new Date().toISOString().slice(0, 7);
+  const previousSpent = lastBudgetSnapshot?.month === alertMonth
+    && lastBudgetSnapshot.budget === budget
+    ? lastBudgetSnapshot.spent
+    : null;
+  lastBudgetSnapshot = { month: alertMonth, budget, spent: includedMonthTotal };
 
   // Check budget alerts against analytics-included spending only
   if (budget > 0) {
-    await checkBudgetAlerts(includedMonthTotal, budget, alertsSeen);
+    await checkBudgetAlerts(includedMonthTotal, budget, alertsSeen, previousSpent);
   }
 
-  const budgetPct   = budget > 0 ? Math.min((includedMonthTotal / budget) * 100, 100) : 0;
+  const budgetPct   = budget > 0 ? (includedMonthTotal / budget) * 100 : 0;
   const overBudget  = Math.max(0, includedMonthTotal - budget);
   const isOverBudget = overBudget > 0;
   const warnClass   = budgetPct >= 100 ? 'warn-100' : budgetPct >= 90 ? 'warn-90' : budgetPct >= 75 ? 'warn-75' : budgetPct >= 50 ? 'warn-50' : '';
@@ -177,7 +185,7 @@ export async function renderDashboard(container) {
   if (budget > 0) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const fill = document.getElementById('budget-fill');
-      if (fill) fill.style.width = budgetPct + '%';
+      if (fill) fill.style.width = Math.min(budgetPct, 100) + '%';
     }));
   }
 
@@ -290,23 +298,37 @@ async function refreshDashboard(container) {
 
 // ── Budget alert logic ───────────────────────────────────────────────────────
 const ALERT_THRESHOLDS = [50, 75, 90, 100];
+const ALERT_STATE_VERSION = 3;
 
-async function checkBudgetAlerts(spent, budget, alertsSeen) {
+async function checkBudgetAlerts(spent, budget, alertsSeen, previousSpent = null) {
   const pct = (spent / budget) * 100;
   const month = new Date().toISOString().slice(0, 7); // YYYY-MM
+  // Version the keys so old monthly markers don't suppress this alert behavior.
+  const newlyUnseen = ALERT_THRESHOLDS.filter((threshold) =>
+    pct >= threshold && !alertsSeen.includes(`${month}-${threshold}-v${ALERT_STATE_VERSION}`)
+  );
+  const crossed = previousSpent === null ? [] : ALERT_THRESHOLDS.filter((threshold) =>
+    previousSpent < budget * threshold / 100 && spent >= budget * threshold / 100
+  );
+  const thresholdsToNotify = crossed.length ? crossed : newlyUnseen;
 
-  for (const threshold of ALERT_THRESHOLDS) {
-    const key = `${month}-${threshold}`;
-    if (pct >= threshold && !alertsSeen.includes(key)) {
-      alertsSeen.push(key);
-      await setSetting('budgetAlertsSeen', alertsSeen);
+  if (!thresholdsToNotify.length) return;
 
-      const type    = threshold >= 100 ? 'error' : threshold >= 90 ? 'warning' : 'info';
-      const emoji   = threshold >= 100 ? '🚨' : threshold >= 90 ? '⚠️' : threshold >= 75 ? '🔶' : '📢';
-      const msg     = threshold >= 100
-        ? `${emoji} Budget exceeded by ${formatAmount(spent - budget)}. You've spent ${formatAmount(spent)}`
-        : `${emoji} ${threshold}% of budget used: ${formatAmountShort(spent)} of ${formatAmountShort(budget)}`;
-      showToast(msg, type, 6000);
-    }
+  // Mark all reached thresholds, but notify only for the highest one. When an
+  // expense crosses a threshold, report that crossing even if an older marker
+  // says it was already reached before spending later fell below it.
+  const thresholdsToMark = new Set([...newlyUnseen, ...crossed]);
+  for (const threshold of thresholdsToMark) {
+    const key = `${month}-${threshold}-v${ALERT_STATE_VERSION}`;
+    if (!alertsSeen.includes(key)) alertsSeen.push(key);
   }
+  await setSetting('budgetAlertsSeen', alertsSeen);
+
+  const threshold = Math.max(...thresholdsToNotify);
+  const type    = threshold >= 100 ? 'error' : threshold >= 90 ? 'warning' : 'info';
+  const emoji   = threshold >= 100 ? '🚨' : threshold >= 90 ? '⚠️' : threshold >= 75 ? '🔶' : '📢';
+  const msg     = threshold >= 100
+    ? `${emoji} Budget exceeded by ${formatAmount(spent - budget)}. You've spent ${formatAmount(spent)} (${pct.toFixed(0)}% of budget)`
+    : `${emoji} ${threshold}% of budget used: ${formatAmountShort(spent)} of ${formatAmountShort(budget)}`;
+  showToast(msg, type, 6000);
 }
